@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Add New Drone</title>
+</head>
+<body>
+    <h2>Add New Drone</h2>
+
+    <form th:action="@{/ui/drones/save}" th:object="${drone}" method="post">
+        <p>
+            <label for="name">Name:</label><br/>
+            <input type="text" id="name" th:field="*{name}" maxlength="50" required="required"/>
+        </p>
+        <p>
+            <label for="color">Color:</label><br/>
+            <input type="text" id="color" th:field="*{color}" maxlength="30" required="required"/>
+        </p>
+        <p>
+            <label for="speed">Speed:</label><br/>
+            <input type="number" step="0.1" min="0" id="speed" th:field="*{speed}" required="required"/>
+        </p>
+        <p>
+            <label for="weight">Weight:</label><br/>
+            <input type="number" min="1" id="weight" th:field="*{weight}" required="required"/>
+        </p>
+        <p><button type="submit">Save Drone</button></p>
+        <p><a th:href="@{/ui/drones}">Cancel</a></p>
+    </form>
+</body>
+</html>

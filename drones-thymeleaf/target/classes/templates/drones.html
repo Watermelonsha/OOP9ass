@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Drones</title>
+</head>
+<body>
+    <h2>Drone List</h2>
+    <p><a th:href="@{/ui/drones/new}">Add New Drone</a></p>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Color</th>
+            <th>Speed</th>
+            <th>Weight</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="drone : ${drones}">
+            <td th:text="${drone.id}">1</td>
+            <td th:text="${drone.name}">Mavic</td>
+            <td th:text="${drone.color}">grey</td>
+            <td th:text="${drone.speed}">65.5</td>
+            <td th:text="${drone.weight}">900</td>
+            <td>
+                <a th:href="@{/ui/drones/edit/{id}(id=${drone.id})}">Edit</a>
+                <a th:href="@{/ui/drones/delete/{id}(id=${drone.id})}"
+                   onclick="return confirm('Are you sure you want to delete this drone?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

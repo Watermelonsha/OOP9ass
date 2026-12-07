@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS drones (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    color VARCHAR(30) NOT NULL,
+    speed DOUBLE NOT NULL,
+    weight INT NOT NULL
+);
